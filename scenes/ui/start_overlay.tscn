@@ -1,0 +1,102 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/start_overlay.gd" id="1_start"]
+
+[node name="StartOverlay" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_start")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 1280.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0.949, 0.6, 0.29, 1)
+theme_override_font_sizes/font_size = 48
+text = "Gatinho de Patins"
+horizontal_alignment = 1
+
+[node name="Line1" type="Label" parent="."]
+layout_mode = 0
+offset_top = 220.0
+offset_right = 1280.0
+offset_bottom = 255.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Objetivo: patine até 500 m sem bater."
+horizontal_alignment = 1
+
+[node name="Line2" type="Label" parent="."]
+layout_mode = 0
+offset_top = 270.0
+offset_right = 1280.0
+offset_bottom = 305.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Pular: Espaço / W / Seta Cima ou toque em cima  •  Agachar: S / Seta Baixo ou segure embaixo"
+horizontal_alignment = 1
+
+[node name="Line3" type="Label" parent="."]
+layout_mode = 0
+offset_top = 320.0
+offset_right = 1280.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0.949, 0.788, 0.298, 1)
+theme_override_font_sizes/font_size = 24
+text = "Baús amarelos pausam o jogo: escolha 1 item — todo item tem um lado bom e um ruim."
+horizontal_alignment = 1
+
+[node name="Legend" type="Label" parent="."]
+layout_mode = 0
+offset_top = 375.0
+offset_right = 1280.0
+offset_bottom = 405.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "Vermelho = pule   •   Roxo = agache   •   Azul = poça escorregadia (não mata)"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 440.0
+offset_right = 740.0
+offset_bottom = 500.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "Jogar"
+
+[node name="EnterHint" type="Label" parent="."]
+layout_mode = 0
+offset_top = 506.0
+offset_right = 1280.0
+offset_bottom = 530.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "(ou Enter)"
+horizontal_alignment = 1
+
+[node name="ModeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_top = 660.0
+offset_right = 1280.0
+offset_bottom = 690.0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "[F2] Modo Baú: Pausa + escolha (padrão)"
+horizontal_alignment = 1

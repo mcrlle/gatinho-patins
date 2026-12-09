@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/chest_popup.gd" id="1_popup"]
+
+[node name="ChestPopup" type="Control"]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_popup")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 1280.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "Baú! Escolha um item (1, 2 ou 3)"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 190.0
+offset_right = 1070.0
+offset_bottom = 510.0
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_top = 540.0
+offset_right = 1280.0
+offset_bottom = 570.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+text = "Clique/toque numa carta ou use as teclas 1, 2, 3 — o novo item substitui o atual"
+horizontal_alignment = 1

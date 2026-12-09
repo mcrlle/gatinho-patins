@@ -1,0 +1,77 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/spawner.gd" id="3_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/obstacle.tscn" id="4_obstacle"]
+[ext_resource type="PackedScene" path="res://scenes/chest.tscn" id="5_chest"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chest_popup.tscn" id="7_popup"]
+[ext_resource type="PackedScene" path="res://scenes/ui/start_overlay.tscn" id="8_start"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="9_gameover"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1600, 120)
+
+[node name="Main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+process_mode = 1
+
+[node name="Sky" type="ColorRect" parent="World"]
+offset_right = 1280.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.745, 0.89, 0.973, 1)
+
+[node name="SpeedLines" type="Node2D" parent="World"]
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(640, 660)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="GroundRect" type="ColorRect" parent="World"]
+offset_top = 600.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.31, 0.31, 0.31, 1)
+
+[node name="GroundEdge" type="ColorRect" parent="World"]
+offset_top = 600.0
+offset_right = 1280.0
+offset_bottom = 606.0
+mouse_filter = 2
+color = Color(0.45, 0.45, 0.45, 1)
+
+[node name="GroundMarks" type="Node2D" parent="World"]
+
+[node name="Hazards" type="Node2D" parent="World"]
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(200, 600)
+
+[node name="Spawner" type="Node" parent="World"]
+script = ExtResource("3_spawner")
+obstacle_scene = ExtResource("4_obstacle")
+chest_scene = ExtResource("5_chest")
+
+[node name="UI" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 10
+
+[node name="HUD" parent="UI" instance=ExtResource("6_hud")]
+process_mode = 1
+
+[node name="ChestPopup" parent="UI" instance=ExtResource("7_popup")]
+process_mode = 2
+
+[node name="StartOverlay" parent="UI" instance=ExtResource("8_start")]
+
+[node name="GameOver" parent="UI" instance=ExtResource("9_gameover")]
